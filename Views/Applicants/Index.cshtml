@@ -1,0 +1,302 @@
+@model IEnumerable<AspnetCoreMvcFull.Models.ViewModels.ApplicantViewModel>
+  @{
+    ViewData["Title"] = "Başvurular";
+    var filter = ViewBag.CurrentFilter as AspnetCoreMvcFull.Models.ViewModels.ApplicantFilterViewModel;
+  }
+
+  <h4 class="fw-bold py-3 mb-4">
+    <span class="text-muted fw-light">İş Yönetimi /</span> Başvurular
+  </h4>
+
+  <!-- Filtreleme -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="get" class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">İş İlanı</label>
+          <select class="form-select" name="JobApplicationId">
+            <option value="">Tüm İlanlar</option>
+            @foreach (var job in ViewBag.JobApplications)
+                    {
+            <option value="@job.Value" selected="@(filter?.JobApplicationId == job.Value)">
+              @job.Text
+            </option>
+                    }
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Durum</label>
+          <select class="form-select" name="Status">
+            <option value="">Tümü</option>
+            <option value="0" selected="@(filter?.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Pending)">Beklemede</option>
+            <option value="1" selected="@(filter?.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Approved)">Onaylandı</option>
+            <option value="2" selected="@(filter?.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Rejected)">Reddedildi</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Arama</label>
+          <input type="text" class="form-control" name="SearchTerm" value="@filter?.SearchTerm"
+                 placeholder="Ad, soyad, email..." />
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">&nbsp;</label>
+          <button type="submit" class="btn btn-primary d-block">
+            <i class="bx bx-search"></i> Filtrele
+          </button>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">&nbsp;</label>
+          <a href="/Applicants" class="btn btn-outline-secondary d-block">
+            <i class="bx bx-refresh"></i> Temizle
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- İstatistikler -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-body text-center">
+          <div class="avatar mx-auto mb-2">
+            <span class="avatar-initial rounded-circle bg-label-primary">
+              <i class="bx bx-group bx-sm"></i>
+            </span>
+          </div>
+          <h4 class="mb-1">@ViewBag.TotalCount</h4>
+          <p class="mb-0">Toplam Başvuru</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-body text-center">
+          <div class="avatar mx-auto mb-2">
+            <span class="avatar-initial rounded-circle bg-label-warning">
+              <i class="bx bx-time bx-sm"></i>
+            </span>
+          </div>
+          <h4 class="mb-1">@Model.Count(a => a.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Pending)</h4>
+          <p class="mb-0">Beklemede</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-body text-center">
+          <div class="avatar mx-auto mb-2">
+            <span class="avatar-initial rounded-circle bg-label-success">
+              <i class="bx bx-check bx-sm"></i>
+            </span>
+          </div>
+          <h4 class="mb-1">@Model.Count(a => a.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Approved)</h4>
+          <p class="mb-0">Onaylandı</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-body text-center">
+          <div class="avatar mx-auto mb-2">
+            <span class="avatar-initial rounded-circle bg-label-danger">
+              <i class="bx bx-x bx-sm"></i>
+            </span>
+          </div>
+          <h4 class="mb-1">@Model.Count(a => a.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Rejected)</h4>
+          <p class="mb-0">Reddedildi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Başvurular Listesi -->
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Başvurular</h5>
+      <a href="/Applicants/Create" class="btn btn-primary btn-sm">
+        <i class="bx bx-plus"></i> Yeni Başvuru
+      </a>
+    </div>
+    <div class="card-body">
+      @if (Model.Any())
+        {
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Başvuran</th>
+              <th>İletişim</th>
+              <th>İş İlanı</th>
+              <th>CV</th>
+              <th>Durum</th>
+              <th>Tarih</th>
+              <th>İşlemler</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var applicant in Model)
+                        {
+            <tr>
+              <td>
+                <div>
+                  <strong>@applicant.FullName</strong>
+                  <br />
+                  <small class="text-muted">TC: @applicant.IdentityNumber</small>
+                </div>
+              </td>
+              <td>
+                <div>
+                  <small>📧 @applicant.Email</small>
+                  <br />
+                  <small>📞 @applicant.PhoneNumber</small>
+                </div>
+              </td>
+              <td>
+                <span class="badge bg-label-info">@applicant.JobApplicationTitle</span>
+              </td>
+              <td>
+                @if (applicant.HasCvFile)
+                                    {
+                <a href="/Applicants/DownloadCv/@applicant.Id" class="btn btn-sm btn-outline-primary">
+                  <i class="bx bx-download"></i> İndir
+                </a>
+                                    }
+                                    else
+                                    {
+                <span class="text-muted">-</span>
+                                    }
+              </td>
+              <td>
+                <span class="badge @(applicant.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Pending ? "bg-warning" :
+                                                       applicant.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Approved ? "bg-success" : "bg-danger")">
+                  @applicant.StatusText
+                </span>
+              </td>
+              <td>
+                <div>
+                  @applicant.ApplicationDate.ToString("dd.MM.yyyy")
+                  @if (applicant.StatusUpdateDate.HasValue)
+                                        {
+                  <br />
+                  <small class="text-muted">Güncellendi: @applicant.StatusUpdateDate.Value.ToString("dd.MM.yyyy")</small>
+                                        }
+                </div>
+              </td>
+              <td>
+                <div class="btn-group" role="group">
+                  <a href="/Applicants/Details/@applicant.Id" class="btn btn-sm btn-outline-primary">
+                    <i class="bx bx-show"></i>
+                  </a>
+
+                  @if (applicant.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Pending)
+                                        {
+                  <button type="button" class="btn btn-sm btn-success"
+                          onclick="updateStatus(@applicant.Id, 1, 'Onaylı')">
+                    <i class="bx bx-check"></i>
+                  </button>
+                  <button type="button" class="btn btn-sm btn-danger"
+                          onclick="updateStatus(@applicant.Id, 2, 'Reddedildi')">
+                    <i class="bx bx-x"></i>
+                  </button>
+                                        }
+                </div>
+              </td>
+            </tr>
+                        }
+          </tbody>
+        </table>
+      </div>
+        }
+        else
+        {
+      <div class="text-center py-5">
+        <i class="bx bx-group bx-lg text-muted"></i>
+        <h5 class="mt-3">Başvuru bulunamadı</h5>
+        <p class="text-muted">Henüz başvuru bulunmuyor.</p>
+      </div>
+        }
+    </div>
+  </div>
+
+  <!-- Durum Güncelleme Modal -->
+  <div class="modal fade" id="statusModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Durum Güncelle</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="statusForm">
+          <div class="modal-body">
+            <input type="hidden" id="statusApplicantId" />
+            <input type="hidden" id="statusValue" />
+
+            <div class="mb-3">
+              <label class="form-label">Yeni Durum</label>
+              <input type="text" class="form-control" id="statusText" readonly />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Notlar (İsteğe bağlı)</label>
+              <textarea class="form-control" id="statusNotes" rows="3"
+                        placeholder="Bu kararla ilgili notlarınızı yazabilirsiniz..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">İptal</button>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  @section Scripts {
+    <script>
+      function updateStatus(applicantId, status, statusText) {
+        document.getElementById('statusApplicantId').value = applicantId;
+        document.getElementById('statusValue').value = status;
+        document.getElementById('statusText').value = statusText;
+        document.getElementById('statusNotes').value = '';
+
+        const modal = new bootstrap.Modal(document.getElementById('statusModal'));
+        modal.show();
+      }
+
+      document.getElementById('statusForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const applicantId = document.getElementById('statusApplicantId').value;
+        const status = document.getElementById('statusValue').value;
+        const notes = document.getElementById('statusNotes').value;
+
+        const formData = new FormData();
+        formData.append('status', status);
+        formData.append('notes', notes);
+
+        // CSRF token ekleme
+        const token = document.querySelector('input[name="__RequestVerificationToken"]');
+        if (token) {
+          formData.append('__RequestVerificationToken', token.value);
+        }
+
+        fetch(`/Applicants/UpdateStatus/${applicantId}`, {
+          method: 'POST',
+          body: formData
+        })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              location.reload();
+            } else {
+              alert('Hata: ' + data.message);
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('Bir hata oluştu.');
+          });
+      });
+    </script>
+  }

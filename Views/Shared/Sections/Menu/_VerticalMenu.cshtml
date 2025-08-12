@@ -1,0 +1,163 @@
+@{
+  TempData.Keep();
+  string? currentPage = ViewContext.HttpContext.Request.Path;
+}
+
+<!-- Menu -->
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+
+  <div class='app-brand demo @((@ViewData["navbarFull"] != null && Convert.ToBoolean(@ViewData["navbarFull"])) ? "d-xl-none" : "")'>
+    <a asp-controller="Dashboards" asp-action="Index" class="app-brand-link">
+      <span class="app-brand-logo demo">
+        @await Html.PartialAsync("../_Partials/_Macros")
+      </span>
+      <span class="app-brand-text demo menu-text fw-bold ms-2">İş Panel</span>
+    </a>
+
+    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+      <i class="bx bx-chevron-left bx-sm d-flex align-items-center justify-content-center"></i>
+    </a>
+  </div>
+
+  <div class="menu-inner-shadow"></div>
+
+  <ul class="menu-inner py-1">
+    <!-- Dashboard -->
+    <li class='menu-item@(currentPage.EndsWith("/") || currentPage.StartsWith("/Dashboards/") ? " active" : "")'>
+      <a asp-controller="Dashboards" asp-action="Index" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-home-smile"></i>
+        <div class="text-truncate">Ana Sayfa</div>
+      </a>
+    </li>
+
+    <!-- İş Yönetimi Header -->
+    <li class="menu-header small text-uppercase">
+      <span class="menu-header-text">İş Yönetimi</span>
+    </li>
+
+    <!-- Job Applications -->
+    <li class='menu-item@(currentPage.StartsWith("/JobApplications") ? " active open" : "")'>
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon tf-icons bx bx-briefcase"></i>
+        <div>İş İlanları</div>
+      </a>
+      <ul class="menu-sub">
+        <li class='menu-item@(currentPage == "/JobApplications" ? " active" : "")'>
+          <a href="/JobApplications" class="menu-link">
+            <div>Tüm İlanlar</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/JobApplications/Create" ? " active" : "")'>
+          <a href="/JobApplications/Create" class="menu-link">
+            <div>Yeni İlan Ekle</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage.Contains("/JobApplications") && currentPage.Contains("active") ? " active" : "")'>
+          <a href="/JobApplications?isActive=true" class="menu-link">
+            <div>Aktif İlanlar</div>
+            <div class="badge badge-center rounded-pill bg-success w-px-20 h-px-20 ms-auto">
+              <i class="bx bx-check bx-xs"></i>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <!-- Applicants -->
+    <li class='menu-item@(currentPage.StartsWith("/Applicants") ? " active open" : "")'>
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon tf-icons bx bx-group"></i>
+        <div>Başvurular</div>
+      </a>
+      <ul class="menu-sub">
+        <li class='menu-item@(currentPage == "/Applicants" && !currentPage.Contains("Status") ? " active" : "")'>
+          <a href="/Applicants" class="menu-link">
+            <div>Tüm Başvurular</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage.Contains("Status=0") ? " active" : "")'>
+          <a href="/Applicants?Status=0" class="menu-link">
+            <div>Bekleyenler</div>
+            <div class="badge badge-center rounded-pill bg-warning w-px-20 h-px-20 ms-auto">
+              <i class="bx bx-time bx-xs"></i>
+            </div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage.Contains("Status=1") ? " active" : "")'>
+          <a href="/Applicants?Status=1" class="menu-link">
+            <div>Onaylananlar</div>
+            <div class="badge badge-center rounded-pill bg-success w-px-20 h-px-20 ms-auto">
+              <i class="bx bx-check bx-xs"></i>
+            </div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage.Contains("Status=2") ? " active" : "")'>
+          <a href="/Applicants?Status=2" class="menu-link">
+            <div>Reddedilenler</div>
+            <div class="badge badge-center rounded-pill bg-danger w-px-20 h-px-20 ms-auto">
+              <i class="bx bx-x bx-xs"></i>
+            </div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/Applicants/Create" ? " active" : "")'>
+          <a href="/Applicants/Create" class="menu-link">
+            <div>Yeni Başvuru Ekle</div>
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <!-- Sistem Yönetimi Header -->
+    <li class="menu-header small text-uppercase">
+      <span class="menu-header-text">Sistem Yönetimi</span>
+    </li>
+
+    <!-- User Management -->
+    <li class='menu-item@(currentPage.StartsWith("/admin/users") ? " active open" : "")'>
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon tf-icons bx bx-user"></i>
+        <div>Kullanıcı Yönetimi</div>
+      </a>
+      <ul class="menu-sub">
+        <li class='menu-item@(currentPage == "/admin/users" ? " active" : "")'>
+          <a href="/admin/users" class="menu-link">
+            <div>Tüm Kullanıcılar</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/admin/users/create" ? " active" : "")'>
+          <a href="/admin/users/create" class="menu-link">
+            <div>Yeni Kullanıcı Ekle</div>
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <!-- Settings -->
+    <li class='menu-item@(currentPage.StartsWith("/Settings") ? " active open" : "")'>
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon tf-icons bx bx-cog"></i>
+        <div>Ayarlar</div>
+      </a>
+      <ul class="menu-sub">
+        <li class="menu-item">
+          <a href="#" class="menu-link">
+            <div>Sistem Ayarları</div>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link">
+            <div>Email Şablonları</div>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link">
+            <div>Yedekleme</div>
+          </a>
+        </li>
+      </ul>
+    </li>
+
+  </ul>
+
+</aside>
+<!-- / Menu -->

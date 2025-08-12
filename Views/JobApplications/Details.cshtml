@@ -1,0 +1,74 @@
+@model AspnetCoreMvcFull.Models.ViewModels.JobApplicationViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h4 class="fw-bold py-3 mb-4">
+  <span class="text-muted fw-light">İş Yönetimi / İş İlanları /</span> @Model.Title
+</h4>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">@Model.Title</h5>
+        <span class="badge @(Model.IsActive ? "bg-success" : "bg-secondary")">
+          @(Model.IsActive ? "Aktif" : "Pasif")
+        </span>
+      </div>
+      <div class="card-body">
+        <div class="mb-4">
+          <h6>Açıklama</h6>
+          <p>@Model.Description</p>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <h6>Son Başvuru Tarihi</h6>
+            <p class="@(Model.ApplicationDeadline < DateTime.Now ? "text-danger" : "")">
+              @Model.ApplicationDeadline.ToString("dd.MM.yyyy HH:mm")
+            </p>
+          </div>
+          <div class="col-md-6">
+            <h6>Oluşturma Tarihi</h6>
+            <p>@Model.CreatedDate.ToString("dd.MM.yyyy HH:mm")</p>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <a href="/JobApplications/Edit/@Model.Id" class="btn btn-primary">
+            <i class="bx bx-edit"></i> Düzenle
+          </a>
+          <a href="/Applicants/ByJobApplication/@Model.Id" class="btn btn-info">
+            <i class="bx bx-group"></i> Başvuruları Gör
+          </a>
+          <a href="/JobApplications" class="btn btn-outline-secondary">
+            <i class="bx bx-arrow-back"></i> Geri Dön
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h6 class="card-title mb-0">İstatistikler</h6>
+      </div>
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span>Toplam Başvuru</span>
+          <span class="badge bg-primary">@Model.TotalApplications</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span>Bekleyen</span>
+          <span class="badge bg-warning">@Model.PendingApplications</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span>Onaylanan</span>
+          <span class="badge bg-success">@Model.ApprovedApplications</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

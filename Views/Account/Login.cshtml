@@ -1,0 +1,102 @@
+@model AspnetCoreMvcFull.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Giriş Yap";
+    Layout = "_BlankLayout";
+}
+
+<div class="container-xxl">
+  <div class="authentication-wrapper authentication-basic container-p-y">
+    <div class="authentication-inner py-4">
+      <!-- Login -->
+      <div class="card">
+        <div class="card-body">
+          <!-- Logo -->
+          <div class="app-brand justify-content-center">
+            <a href="/" class="app-brand-link gap-2">
+              <span class="app-brand-logo demo">
+                <!-- Logo SVG buraya -->
+              </span>
+              <span class="app-brand-text demo text-body fw-bold">İş Panel</span>
+            </a>
+          </div>
+          <!-- /Logo -->
+
+          <h4 class="mb-2">Hoş Geldiniz! 👋</h4>
+          <p class="mb-4">İş başvuru yönetim panelinize giriş yapın</p>
+
+          <form id="formAuthentication" class="mb-3" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+              <label asp-for="UserName" class="form-label">Kullanıcı Adı</label>
+              <input asp-for="UserName" class="form-control" placeholder="Kullanıcı adınızı giriniz" autofocus />
+              <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 form-password-toggle">
+              <div class="d-flex justify-content-between">
+                <label asp-for="Password" class="form-label">Şifre</label>
+              </div>
+              <div class="input-group input-group-merge">
+                <input asp-for="Password" type="password" class="form-control"
+                       placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
+                       aria-describedby="password" />
+                <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+              </div>
+              <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+              <div class="form-check">
+                <input asp-for="RememberMe" class="form-check-input" type="checkbox" />
+                <label asp-for="RememberMe" class="form-check-label">Beni Hatırla</label>
+              </div>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+                        {
+            <div class="alert alert-danger">
+              @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                {
+              <div>@error.ErrorMessage</div>
+                                }
+            </div>
+                        }
+
+            <div class="mb-3">
+              <button class="btn btn-primary d-grid w-100" type="submit">Giriş Yap</button>
+            </div>
+          </form>
+
+          <div class="text-center">
+            <p class="text-muted">
+              <small>Demo Kullanıcı: <strong>admin</strong> / Şifre: <strong>admin</strong></small>
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- /Login -->
+    </div>
+  </div>
+</div>
+
+@section PageScripts {
+  <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Şifre göster/gizle
+            const passwordToggle = document.querySelector('.form-password-toggle .input-group-text');
+            const passwordInput = document.querySelector('.form-password-toggle input[type="password"]');
+
+            if (passwordToggle && passwordInput) {
+                passwordToggle.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+
+                    const icon = this.querySelector('i');
+                    icon.classList.toggle('bx-hide');
+                    icon.classList.toggle('bx-show');
+                });
+            }
+        });
+  </script>
+}

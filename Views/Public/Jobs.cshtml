@@ -1,0 +1,64 @@
+@model IEnumerable<AspnetCoreMvcFull.Models.ViewModels.JobApplicationViewModel>
+  @{
+    ViewData["Title"] = "Açık Pozisyonlar";
+    Layout = "_BlankLayout";
+  }
+
+  <div class="container-xxl">
+    <div class="py-4">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Açık Pozisyonlar</h2>
+        <p class="text-muted">Sizin için uygun pozisyonları keşfedin ve hemen başvurun!</p>
+      </div>
+
+      <div class="row">
+        @if (Model.Any())
+            {
+        @foreach (var job in Model)
+                {
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">@job.Title</h5>
+              <p class="card-text">
+                @(job.Description.Length > 150 ? job.Description.Substring(0, 150) + "..." : job.Description)
+              </p>
+              <div class="mb-3">
+                <small class="text-muted">
+                  <i class="bx bx-calendar me-1"></i>
+                  Son Başvuru: @job.ApplicationDeadline.ToString("dd.MM.yyyy")
+                </small>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="/Public/Apply" class="btn btn-primary w-100">
+                <i class="bx bx-send me-1"></i>
+                Başvur
+              </a>
+            </div>
+          </div>
+        </div>
+                }
+            }
+            else
+            {
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body text-center py-5">
+              <i class="bx bx-briefcase bx-lg text-muted mb-3"></i>
+              <h5>Şu an açık pozisyon bulunmuyor</h5>
+              <p class="text-muted">Yeni iş ilanları için takipte kalın!</p>
+            </div>
+          </div>
+        </div>
+            }
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="/Public/Apply" class="btn btn-outline-primary">
+          <i class="bx bx-arrow-back me-1"></i>
+          Başvuru Formuna Dön
+        </a>
+      </div>
+    </div>
+  </div>

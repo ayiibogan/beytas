@@ -1,0 +1,104 @@
+@model AspnetCoreMvcFull.Models.ViewModels.UserViewModel
+@{
+    ViewData["Title"] = Model.FullName;
+}
+
+<h4 class="fw-bold py-3 mb-4">
+  <span class="text-muted fw-light">Sistem Yönetimi / Kullanıcılar /</span> @Model.FullName
+</h4>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">Kullanıcı Detayları</h5>
+        <span class="badge @(Model.IsActive ? "bg-success" : "bg-secondary")">
+          @(Model.IsActive ? "Aktif" : "Pasif")
+        </span>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <h6>Kişisel Bilgiler</h6>
+            <table class="table table-borderless">
+              <tr>
+                <td><strong>Ad Soyad:</strong></td>
+                <td>@Model.FullName</td>
+              </tr>
+              <tr>
+                <td><strong>Kullanıcı Adı:</strong></td>
+                <td>@Model.UserName</td>
+              </tr>
+              <tr>
+                <td><strong>E-posta:</strong></td>
+                <td>@Model.Email</td>
+              </tr>
+              <tr>
+                <td><strong>Kayıt Tarihi:</strong></td>
+                <td>@Model.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
+              </tr>
+            </table>
+          </div>
+          <div class="col-md-6">
+            <h6>Yetkilendirme</h6>
+            <div class="mb-3">
+              <strong>Roller:</strong>
+              <div class="mt-2">
+                @if (Model.Roles.Any())
+                                {
+                                    foreach (var role in Model.Roles)
+                                    {
+                <span class="badge bg-primary me-1">@role</span>
+                                    }
+                                }
+                                else
+                                {
+                <span class="text-muted">Henüz rol atanmamış</span>
+                                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <a href="/admin/users/edit/@Model.Id" class="btn btn-primary">
+            <i class="bx bx-edit"></i> Düzenle
+          </a>
+          <a href="/admin/users" class="btn btn-outline-secondary">
+            <i class="bx bx-arrow-back"></i> Geri Dön
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h6 class="card-title mb-0">Hızlı İşlemler</h6>
+      </div>
+      <div class="card-body">
+        <div class="d-grid gap-2">
+          <form method="post" action="/admin/users/toggle-status/@Model.Id">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn @(Model.IsActive ? "btn-warning" : "btn-success") w-100">
+              <i class="bx @(Model.IsActive ? "bx-pause" : "bx-play")"></i>
+              @(Model.IsActive ? "Pasif Yap" : "Aktif Yap")
+            </button>
+          </form>
+
+          @if (Model.UserName != "admin")
+                    {
+          <form method="post" action="/admin/users/delete/@Model.Id"
+                onsubmit="return confirm('Bu kullanıcıyı silmek istediğinizden emin misiniz?')">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger w-100">
+              <i class="bx bx-trash"></i> Kullanıcıyı Sil
+            </button>
+          </form>
+                    }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

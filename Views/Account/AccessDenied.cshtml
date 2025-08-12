@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Erişim Reddedildi";
+    Layout = "_BlankLayout";
+}
+
+<div class="container-xxl">
+  <div class="authentication-wrapper authentication-basic container-p-y">
+    <div class="authentication-inner py-4">
+      <div class="card">
+        <div class="card-body text-center">
+          <h1 class="display-1 text-danger">403</h1>
+          <h4 class="mb-2">Erişim Reddedildi! 🚫</h4>
+          <p class="mb-4">Bu sayfaya erişim yetkiniz bulunmamaktadır.</p>
+
+          <div class="d-flex justify-content-center gap-2">
+            <a href="/Dashboards" class="btn btn-primary">Ana Sayfaya Dön</a>
+            <form method="post" action="/Account/Logout" class="d-inline">
+              @Html.AntiForgeryToken()
+              <button type="submit" class="btn btn-outline-secondary">Çıkış Yap</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

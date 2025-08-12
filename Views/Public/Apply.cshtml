@@ -1,0 +1,123 @@
+@model AspnetCoreMvcFull.Models.ViewModels.ApplicantCreateViewModel
+@{
+    ViewData["Title"] = "İş Başvurusu";
+    Layout = "_BlankLayout";
+}
+
+<div class="container-xxl">
+  <div class="authentication-wrapper authentication-basic container-p-y">
+    <div class="authentication-inner py-4">
+      <!-- Başvuru Formu -->
+      <div class="card">
+        <div class="card-body">
+          <!-- Logo -->
+          <div class="app-brand justify-content-center mb-4">
+            <a href="/" class="app-brand-link gap-2">
+              <span class="app-brand-text demo text-body fw-bold h3">İş Başvuru Formu</span>
+            </a>
+          </div>
+          <!-- /Logo -->
+
+          @if (!string.IsNullOrEmpty(TempData["ErrorMessage"]?.ToString()))
+                    {
+          <div class="alert alert-danger alert-dismissible" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+                    }
+
+          <form method="post" enctype="multipart/form-data" class="mb-3">
+            @Html.AntiForgeryToken()
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label asp-for="FirstName" class="form-label">Ad *</label>
+                  <input asp-for="FirstName" class="form-control" placeholder="Adınız" />
+                  <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label asp-for="LastName" class="form-label">Soyad *</label>
+                  <input asp-for="LastName" class="form-control" placeholder="Soyadınız" />
+                  <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label asp-for="IdentityNumber" class="form-label">T.C. Kimlik No *</label>
+                  <input asp-for="IdentityNumber" class="form-control" placeholder="12345678901" maxlength="11" />
+                  <span asp-validation-for="IdentityNumber" class="text-danger"></span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label asp-for="Email" class="form-label">E-posta *</label>
+                  <input asp-for="Email" type="email" class="form-control" placeholder="ornek@email.com" />
+                  <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label asp-for="PhoneNumber" class="form-label">Telefon *</label>
+                  <input asp-for="PhoneNumber" class="form-control" placeholder="0555 123 45 67" />
+                  <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label asp-for="JobApplicationId" class="form-label">Başvurmak İstediğiniz Pozisyon *</label>
+                  <select asp-for="JobApplicationId" class="form-select">
+                    <option value="">Pozisyon seçiniz...</option>
+                    @foreach (var job in ViewBag.JobApplications)
+                                        {
+                    <option value="@job.Value">@job.Text</option>
+                                        }
+                  </select>
+                  <span asp-validation-for="JobApplicationId" class="text-danger"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label asp-for="CvFile" class="form-label">CV Dosyası</label>
+              <input asp-for="CvFile" type="file" class="form-control" accept=".pdf,.doc,.docx" />
+              <div class="form-text">PDF, DOC veya DOCX formatında, maksimum 10MB</div>
+              <span asp-validation-for="CvFile" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+              <label asp-for="Notes" class="form-label">Ek Notlar</label>
+              <textarea asp-for="Notes" class="form-control" rows="3"
+                        placeholder="Kendinizi tanıtın veya başvurunuzla ilgili eklemek istediğiniz notları yazabilirsiniz..."></textarea>
+            </div>
+
+            <div class="mb-3">
+              <button class="btn btn-primary d-grid w-100" type="submit">
+                <i class="bx bx-send me-2"></i>
+                Başvurumu Gönder
+              </button>
+            </div>
+          </form>
+
+          <div class="text-center">
+            <p class="text-muted">
+              <small>* işaretli alanlar zorunludur</small>
+            </p>
+            <a href="/Public/Jobs" class="text-primary">
+              <i class="bx bx-briefcase me-1"></i>
+              Açık Pozisyonları Görüntüle
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

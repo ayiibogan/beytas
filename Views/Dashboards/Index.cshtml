@@ -1,0 +1,234 @@
+@model dynamic
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<h4 class="fw-bold py-3 mb-4">
+  <span class="text-muted fw-light">İş Paneli /</span> Ana Sayfa
+</h4>
+
+<!-- Hoş Geldin Kartı -->
+<div class="row">
+  <div class="col-lg-8 mb-4 order-0">
+    <div class="card">
+      <div class="d-flex align-items-end row">
+        <div class="col-sm-7">
+          <div class="card-body">
+            <h5 class="card-title text-primary">Hoş Geldiniz! 🎉</h5>
+            <p class="mb-4">
+              İş başvuru yönetim panelinize hoş geldiniz. Burada tüm iş ilanlarınızı ve başvuruları takip edebilirsiniz.
+            </p>
+            <a href="/JobApplications/Create" class="btn btn-sm btn-outline-primary">Yeni İlan Oluştur</a>
+          </div>
+        </div>
+        <div class="col-sm-5 text-center text-sm-left">
+          <div class="card-body pb-0 px-0 px-md-4">
+            <img src="/img/illustrations/man-with-laptop-light.png" height="140" alt="İş Panel" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4 col-md-4 order-1">
+    <div class="row">
+      <div class="col-lg-6 col-md-12 col-6 mb-4">
+        <div class="card">
+          <div class="card-body">
+            <div class="card-title d-flex align-items-start justify-content-between">
+              <div class="avatar flex-shrink-0">
+                <i class="bx bx-briefcase bx-md text-primary"></i>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mb-1">İş İlanları</span>
+            <h3 class="card-title mb-2">@(Model?.TotalJobApplications ?? 0)</h3>
+            <small class="text-success fw-semibold">@(Model?.ActiveJobApplications ?? 0) Aktif</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 col-6 mb-4">
+        <div class="card">
+          <div class="card-body">
+            <div class="card-title d-flex align-items-start justify-content-between">
+              <div class="avatar flex-shrink-0">
+                <i class="bx bx-group bx-md text-info"></i>
+              </div>
+            </div>
+            <span class="fw-semibold d-block mb-1">Toplam Başvuru</span>
+            <h3 class="card-title mb-2">@(Model?.TotalApplicants ?? 0)</h3>
+            <small class="text-info fw-semibold">Tüm başvurular</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- İstatistikler -->
+<div class="row">
+  <!-- Başvuru Durumları -->
+  <div class="col-md-6 col-lg-4 col-xl-4 order-0 mb-4">
+    <div class="card h-100">
+      <div class="card-header d-flex align-items-center justify-content-between pb-0">
+        <div class="card-title mb-0">
+          <h5 class="m-0 me-2">Başvuru Durumları</h5>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex flex-column align-items-center gap-1">
+            <h2 class="mb-2">@(Model?.TotalApplicants ?? 0)</h2>
+            <span>Toplam</span>
+          </div>
+        </div>
+        <ul class="p-0 m-0">
+          <li class="d-flex mb-4 pb-1">
+            <div class="avatar flex-shrink-0 me-3">
+              <span class="avatar-initial rounded bg-label-warning"><i class="bx bx-time"></i></span>
+            </div>
+            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+              <div class="me-2">
+                <h6 class="mb-0">Bekleyenler</h6>
+              </div>
+              <div class="user-progress">
+                <small class="fw-semibold">@(Model?.PendingApplicants ?? 0)</small>
+              </div>
+            </div>
+          </li>
+          <li class="d-flex mb-4 pb-1">
+            <div class="avatar flex-shrink-0 me-3">
+              <span class="avatar-initial rounded bg-label-success"><i class="bx bx-check"></i></span>
+            </div>
+            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+              <div class="me-2">
+                <h6 class="mb-0">Onaylananlar</h6>
+              </div>
+              <div class="user-progress">
+                <small class="fw-semibold">@(Model?.ApprovedApplicants ?? 0)</small>
+              </div>
+            </div>
+          </li>
+          <li class="d-flex">
+            <div class="avatar flex-shrink-0 me-3">
+              <span class="avatar-initial rounded bg-label-danger"><i class="bx bx-x"></i></span>
+            </div>
+            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+              <div class="me-2">
+                <h6 class="mb-0">Reddedilenler</h6>
+              </div>
+              <div class="user-progress">
+                <small class="fw-semibold">@(Model?.RejectedApplicants ?? 0)</small>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Son İş İlanları -->
+  <div class="col-md-6 col-lg-4 order-1 mb-4">
+    <div class="card h-100">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="card-title m-0 me-2">Son İş İlanları</h5>
+        <div class="dropdown">
+          <a class="btn btn-sm btn-outline-primary" href="/JobApplications">Tümünü Gör</a>
+        </div>
+      </div>
+      <div class="card-body">
+        @if (Model?.RecentJobApplications != null)
+                {
+        @foreach (var job in Model.RecentJobApplications)
+                    {
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex flex-column">
+            <h6 class="mb-1">@job.Title</h6>
+            <small class="text-muted">@job.CreatedDate.ToString("dd.MM.yyyy")</small>
+          </div>
+          <div class="badge @(job.IsActive ? "bg-success" : "bg-secondary")">
+            @(job.IsActive ? "Aktif" : "Pasif")
+          </div>
+        </div>
+                    }
+                }
+                else
+                {
+        <p class="text-muted">Henüz iş ilanı bulunmuyor.</p>
+                }
+      </div>
+    </div>
+  </div>
+
+  <!-- Son Başvurular -->
+  <div class="col-md-12 col-lg-4 order-2 mb-4">
+    <div class="card h-100">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="card-title m-0 me-2">Son Başvurular</h5>
+        <div class="dropdown">
+          <a class="btn btn-sm btn-outline-primary" href="/Applicants">Tümünü Gör</a>
+        </div>
+      </div>
+      <div class="card-body">
+        @if (Model?.RecentApplicants != null)
+                {
+        @foreach (var applicant in Model.RecentApplicants)
+                    {
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex flex-column">
+            <h6 class="mb-1">@applicant.FullName</h6>
+            <small class="text-muted">@applicant.JobApplicationTitle</small>
+            <small class="text-muted">@applicant.ApplicationDate.ToString("dd.MM.yyyy")</small>
+          </div>
+          <div class="badge @(applicant.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Pending ? "bg-warning" :
+                                             applicant.Status == AspnetCoreMvcFull.Models.Entities.ApplicantStatus.Approved ? "bg-success" : "bg-danger")">
+            @applicant.StatusText
+          </div>
+        </div>
+                    }
+                }
+                else
+                {
+        <p class="text-muted">Henüz başvuru bulunmuyor.</p>
+                }
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hızlı İşlemler -->
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Hızlı İşlemler</h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3 mb-3">
+            <a href="/JobApplications/Create" class="btn btn-primary w-100">
+              <i class="bx bx-plus me-2"></i>
+              Yeni İş İlanı
+            </a>
+          </div>
+          <div class="col-md-3 mb-3">
+            <a href="/Applicants/Create" class="btn btn-info w-100">
+              <i class="bx bx-user-plus me-2"></i>
+              Yeni Başvuru
+            </a>
+          </div>
+          <div class="col-md-3 mb-3">
+            <a href="/Applicants?Status=0" class="btn btn-warning w-100">
+              <i class="bx bx-time me-2"></i>
+              Bekleyen Başvurular
+            </a>
+          </div>
+          <div class="col-md-3 mb-3">
+            <a href="/admin/users" class="btn btn-secondary w-100">
+              <i class="bx bx-user me-2"></i>
+              Kullanıcı Yönetimi
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
